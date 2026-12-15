@@ -64,14 +64,40 @@
     </header>
 
     
+
 <nav class="container">
     <ul class="main-navigation">
         <li><a href="{{ url_for('index') }}">Home</a></li>
         <li><a href="{{ url_for('menu') }}">Browse Menu</a></li>
-        <li><a href="{{ url_for('menu_new') }}">Add Menu Item</a></li>
-        <li><a href="{{ url_for('order_new') }}">Place an Order</a></li>
-        <li><a href="{{ url_for('kitchen') }}">Kitchen Board</a></li>
-        <li><a href="{{ url_for('orders') }}">Order History</a></li>
+
+        {% if g.user %}
+            {% if g.user['role'] == 'customer' %}
+                <li>
+                    <a href="{{ url_for('order_new') }}">Place an Order</a>
+                </li>
+            {% endif %}
+
+            {% if g.user['role'] == 'staff' %}
+                <li>
+                    <a href="{{ url_for('menu_new') }}">Add Menu Item</a>
+                </li>
+                <li>
+                    <a href="{{ url_for('kitchen') }}">Kitchen Board</a>
+                </li>
+                <li>
+                    <a href="{{ url_for('orders') }}">Order History</a>
+                </li>
+            {% endif %}
+
+            <li>
+                <form method="post" action="{{ url_for('logout') }}">
+                    <button type="submit">Logout</button>
+                </form>
+            </li>
+        {% else %}
+            <li><a href="{{ url_for('login') }}">Login</a></li>
+            <li><a href="{{ url_for('register') }}">Register</a></li>
+        {% endif %}
     </ul>
 </nav>
 

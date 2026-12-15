@@ -1,0 +1,45 @@
+
+{% extends "base.html" %}
+
+{% block title %}Order Confirmation | Café Dangol{% endblock %}
+
+{% block content %}
+
+<h2>Thank You for Your Order!</h2>
+
+<p>Your order has been successfully submitted.</p>
+
+<article>
+    <h3>Order Details</h3>
+
+    <p>
+        <strong>Order Number:</strong>
+        #{{ order.id }}
+    </p>
+
+    <p>
+        <strong>Customer Name:</strong>
+        {{ order.customer_name }}
+    </p>
+
+    <p>
+        <strong>Status:</strong>
+        {{ order.status }}
+    </p>
+
+    <h3>Items Ordered</h3>
+
+    {% for item in items %}
+        <p>
+            {{ item.name }} —
+            Quantity: {{ item.quantity }} —
+            ${{ "%.2f"|format(item.price_cents / 100) }}
+        </p>
+    {% endfor %}
+</article>
+
+<a href="{{ url_for('menu') }}" role="button">
+    Back to Menu
+</a>
+
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Edit Menu Item</h1>
+
+{% if error %}
+<p style="color: red;">{{ error }}</p>
+{% endif %}
+
+<form method="POST">
+    <label>Item Name</label>
+  <input type="text" name="name" value="{{ name if name is defined else item.name }}" required>  
+
+  <label>Category</label>
+<select name="category" required>
+    {% for cat in ["Drinks", "Sandwiches", "Bakery", "Breakfast", "Snacks"] %}
+    <option value="{{ cat }}"
+        {% if (category if category is defined else item.category) == cat %}selected{% endif %}>
+        {{ cat }}
+    </option>
+    {% endfor %}
+</select>
+
+    <label>Price ($)</label>
+    <input type="number" name="price" step="0.01"
+           value="{{ price if price is defined else '%.2f'|format(item.price_cents / 100) }}"
+
+    <label>Description</label>
+  <textarea name="description">{{ description if description is defined else item.description }}</textarea>
+
+    <button type="submit">Save Changes</button>
+</form>
+
+<a href="{{ url_for('menu') }}">Cancel</a>
+{% endblock %}

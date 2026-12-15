@@ -1,61 +1,51 @@
 
 {% extends "base.html" %}
 
-{% block title %}Order History | Café Calle Ocho{% endblock %}
+{% block title %}Order History | Café Dangol{% endblock %}
 
 {% block content %}
 
 <h2>Order History</h2>
 
-<p>
-    Review the sample customer orders recorded
-    in Café Calle Ocho.
-</p>
+<p>Review customer orders and update their status.</p>
+
+{% for order in orders %}
 
 <article>
+    <h3>Order #{{ order.id }}</h3>
 
-    <table>
+    <p><strong>Customer:</strong> {{ order.customer_name }}</p>
 
-        <thead>
-            <tr>
-                <th>Order</th>
-                <th>Customer</th>
-                <th>Items</th>
-                <th>Total</th>
-                <th>Status</th>
-            </tr>
-        </thead>
+    <p><strong>Created:</strong> {{ order.created_at }}</p>
 
-        <tbody>
+    <p><strong>Status:</strong> {{ order.status }}</p>
 
-            {% for order in orders %}
+    {% if order.status == "Received" %}
+        {% set next_status = "Preparing" %}
+    {% elif order.status == "Preparing" %}
+        {% set next_status = "Ready" %}
+    {% elif order.status == "Ready" %}
+        {% set next_status = "Picked Up" %}
+    {% else %}
+        {% set next_status = None %}
+    {% endif %}
 
-            <tr>
-                <td>#{{ order.order_id }}</td>
-
-                <td>{{ order.customer }}</td>
-
-                <td>{{ order.items }}</td>
-
-                <td>
-                    ${{ "%.2f"|format(order.total_cents / 100) }}
-                </td>
-
-                <td>{{ order.status }}</td>
-            </tr>
-
-            {% else %}
-
-            <tr>
-                <td colspan="5">No orders are available.</td>
-            </tr>
-
-            {% endfor %}
-
-        </tbody>
-
-    </table>
-
+    {% if next_status %}
+        <form method="POST"
+              action="{{ url_for('update_order_status', order_id=order.id) }}">
+            <button type="submit">
+                Move to {{ next_status }}
+            </button>
+        </form>
+    {% else %}
+        <p>Order completed.</p>
+    {% endif %}
 </article>
+
+{% else %}
+
+<p>No orders are available.</p>
+
+{% endfor %}
 
 {% endblock %}
